@@ -2,7 +2,7 @@ name: Build & Release Winlator Frost APK
 
 on:
   workflow_dispatch:
-  
+
 permissions:
   contents: write
 
@@ -22,9 +22,6 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
