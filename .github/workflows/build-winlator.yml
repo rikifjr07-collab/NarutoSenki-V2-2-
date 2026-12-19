@@ -1,13 +1,8 @@
-cd /workspaces/NarutoSenki-V2-2-
-
-cat << 'EOF' > .github/workflows/build_winlator.yml
 name: Build & Release Winlator Frost APK
 
 on:
   workflow_dispatch:
-  push:
-    branches: [ main ]
-
+  
 permissions:
   contents: write
 
@@ -49,5 +44,3 @@ jobs:
           files: winlator_extracted/Winlator-Frost-0.2.4glibc/app/build/outputs/apk/debug/*.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-
