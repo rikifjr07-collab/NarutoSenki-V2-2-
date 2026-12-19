@@ -1,0 +1,53 @@
+cd /workspaces/NarutoSenki-V2-2-
+
+cat << 'EOF' > .github/workflows/build_winlator.yml
+name: Build & Release Winlator Frost APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./winlator_extracted/Winlator-Frost-0.2.4glibc
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Build Debug APK
+        run: ./gradlew assembleDebug
+
+      - name: Rename APK
+        run: |
+          mv app/build/outputs/apk/debug/*.apk app/build/outputs/apk/debug/Winlator-Frost-0.2.4glibc-build-${{ github.run_number }}.apk
+
+      - name: Publish to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.2.4-build.${{ github.run_number }}
+          name: Winlator Frost 0.2.4 glibc (Build #${{ github.run_number }})
+          files: winlator_extracted/Winlator-Frost-0.2.4glibc/app/build/outputs/apk/debug/*.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+
