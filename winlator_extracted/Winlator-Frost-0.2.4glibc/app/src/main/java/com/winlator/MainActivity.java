@@ -160,17 +160,8 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
             case R.id.main_menu_input_controls:
                 showFragment(new InputControlsFragment(selectedProfileId));
                 break;
-            case R.id.main_menu_contents:
-                showFragment(new ContentsFragment());
-                break;
-            case R.id.main_menu_adrenotools:
-                showFragment(new AdrenotoolsFragment());
-                break;
             case R.id.main_menu_settings:
                 showFragment(new SettingsFragment());
-                break;
-            case R.id.main_menu_about:
-                showFragment(new AboutFragment());
                 break;
         }
 
